@@ -7,9 +7,9 @@ Projet intégrateur de POO en C++ moderne (C++20), Université Islamique du Nige
 
 ## Équipe
 
-- NOM Prénom — responsable de conception (domaine)
-- NOM Prénom — responsable qualité (services et persistance)
-- NOM Prénom — responsable de livraison (application, vérification, documentation)
+- Bassirou Amadou Abdoul Razak — responsable de conception (domaine)
+- Amadou Albora Naba Mouhamadou Ali — responsable qualité (services et persistance)
+- Mahaman Sani Habou Nabil — responsable de livraison (application, vérification, documentation)
 
 ## Prérequis
 
@@ -95,4 +95,3 @@ Chaque classe est documentée par un commentaire qui énonce son rôle et son in
 - [ ] Programme de vérification
 - [ ] Dossier de conception et rapport
 
-Limites connues : à compléter au fil du projet.
