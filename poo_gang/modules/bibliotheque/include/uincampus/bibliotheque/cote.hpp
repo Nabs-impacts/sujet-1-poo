@@ -9,7 +9,7 @@
 
 namespace uin::bibliotheque {
 
-/// Objet valeur : cote de rangement d'un ouvrage (ex. Â« 005.133 STR Â»).
+/// Objet valeur : cote de rangement d'un ouvrage (ex. « 005.133 STR »).
 /// Invariant : texte non vide.
 class Cote {
 public:
