@@ -30,4 +30,37 @@ public:
 
     /// @throws ErreurBibliotheque si l'ISBN est inconnu, si le numero existe deja,
     ///         ou si l'exemplaire n'est pas disponible.
-    void ajouterExe
+    void ajouterExemplaire(const Exemplaire& exemplaire);
+
+    /// Emprunte un exemplaire selon les regles du type d'usager (quota, duree).
+    /// @throws ErreurBibliotheque si le quota est atteint, si l'exemplaire est
+    ///         inconnu ou indisponible.
+    void emprunter(const std::string& matricule, TypeUsager type,
+                   int numeroExemplaire, Date date);
+
+    /// Enregistre un emprunt deja construit (utilise aussi par le chargement CSV).
+    /// @throws ErreurBibliotheque si l'exemplaire est inconnu ou indisponible.
+    void ajouterEmprunt(const Emprunt& emprunt);
+
+    /// Rend un exemplaire. Retourne le nombre de jours de suspension (0 si pas de retard).
+    /// @throws ErreurBibliotheque si l'exemplaire n'est pas emprunte.
+    int rendre(int numeroExemplaire, Date dateRetour);
+
+    // Emprunts dont l'echeance est depassee a la date donnée.
+    [[nodiscard]] std::vector<Emprunt> listerRetards(Date aujourdhui) const;
+
+    [[nodiscard]] bool contientOuvrage(const Isbn& isbn) const;
+
+    [[nodiscard]] const std::vector<Ouvrage>& ouvrages() const { return ouvrages_; }
+    [[nodiscard]] const std::vector<Exemplaire>& exemplaires() const { return exemplaires_; }
+    [[nodiscard]] const std::vector<Emprunt>& emprunts() const { return emprunts_; }
+
+private:
+    std::vector<Exemplaire>::iterator trouverExemplaire(int numero);
+
+    std::vector<Ouvrage> ouvrages_;
+    std::vector<Exemplaire> exemplaires_;
+    std::vector<Emprunt> emprunts_;
+};
+
+}  
