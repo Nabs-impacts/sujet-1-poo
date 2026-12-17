@@ -1,72 +1,94 @@
-#include "uincampus/bibliotheque/bibliotheque.hpp"
+#include <uincampus/bibliotheque/bibliotheque.hpp>
 
 #include <algorithm>
+#include <iterator>
 
 namespace uin::bibliotheque {
 
-bool Bibliotheque::contientOuvrage(const Isbn& isbn) const {
+bool Bibliotheque::contient_ouvrage(const Isbn& isbn) const {
     return std::any_of(ouvrages_.begin(), ouvrages_.end(),
                        [&](const Ouvrage& o) { return o.isbn() == isbn; });
 }
 
-std::vector<Exemplaire>::iterator Bibliotheque::trouverExemplaire(int numero) {
+std::vector<Exemplaire>::iterator Bibliotheque::trouver_exemplaire(int numero_inventaire) {
     return std::find_if(exemplaires_.begin(), exemplaires_.end(),
-                        [&](const Exemplaire& e) { return e.numero() == numero; });
+                        [&](const Exemplaire& e) { return e.numero() == numero_inventaire; });
 }
 
-void Bibliotheque::ajouterOuvrage(const Ouvrage& ouvrage) {
-    if (contientOuvrage(ouvrage.isbn())) {
-        throw ErreurBibliotheque("ouvrage deja present : " + ouvrage.isbn().valeur());
+void Bibliotheque::ajouter_ouvrage(const Ouvrage& ouvrage) {
+    if (contient_ouvrage(ouvrage.isbn())) {
+        throw DonneeInvalide{"ouvrage deja present : " + ouvrage.isbn().valeur()};
     }
     ouvrages_.push_back(ouvrage);
 }
 
-void Bibliotheque::ajouterExemplaire(const Exemplaire& exemplaire) {
-    if (!contientOuvrage(exemplaire.isbn())) {
-        throw ErreurBibliotheque("ISBN inconnu : " + exemplaire.isbn().valeur());
+void Bibliotheque::ajouter_exemplaire(const Exemplaire& exemplaire) {
+    if (!contient_ouvrage(exemplaire.isbn())) {
+        throw ElementInconnu{"ISBN inconnu : " + exemplaire.isbn().valeur()};
     }
-    if (trouverExemplaire(exemplaire.numero()) != exemplaires_.end()) {
-        throw ErreurBibliotheque("numero d'inventaire deja utilise : " +
-                                 std::to_string(exemplaire.numero()));
+    if (trouver_exemplaire(exemplaire.numero()) != exemplaires_.end()) {
+        throw DonneeInvalide{"numero d'inventaire deja utilise : " +
+                             std::to_string(exemplaire.numero())};
     }
-    if (!exemplaire.estDisponible()) {
-        throw ErreurBibliotheque("un exemplaire doit etre disponible quand on l'ajoute");
+    if (!exemplaire.disponible()) {
+        throw ExemplaireIndisponible{"un exemplaire doit etre disponible quand on l'ajoute"};
     }
     exemplaires_.push_back(exemplaire);
 }
 
-void Bibliotheque::emprunter(const std::string& matricule, TypeUsager type,
-                             int numeroExemplaire, Date date) {
+void Bibliotheque::emprunter(const std::string& id_usager, TypeUsager type,
+                             int numero_inventaire, Jour jour) {
     const RegleEmprunt regle = RegleEmprunt::pour(type);
 
     // Combien d'ouvrages cet usager a-t-il deja en cours ?
-    const int nbEnCours = static_cast<int>(
+    const auto nb_en_cours = static_cast<std::size_t>(
         std::count_if(emprunts_.begin(), emprunts_.end(),
-                      [&](const Emprunt& e) { return e.matricule() == matricule; }));
+                      [&](const Emprunt& e) { return e.id_usager() == id_usager; }));
 
-    if (nbEnCours >= regle.quota()) {
-        throw ErreurBibliotheque("quota atteint pour " + matricule + " (" +
-                                 std::to_string(regle.quota()) + " ouvrages maximum)");
+    if (nb_en_cours >= regle.max_ouvrages()) {
+        throw QuotaDepasse{"quota atteint pour " + id_usager + " (" +
+                           std::to_string(regle.max_ouvrages()) + " ouvrages maximum)"};
     }
 
-    ajouterEmprunt(Emprunt(matricule, numeroExemplaire, date, regle.dureeJours()));
+    ajouter_emprunt(Emprunt{numero_inventaire, id_usager, jour, regle.duree()});
 }
 
-void Bibliotheque::ajouterEmprunt(const Emprunt& emprunt) {
-    const auto exemplaire = trouverExemplaire(emprunt.numeroExemplaire());
+void Bibliotheque::ajouter_emprunt(const Emprunt& emprunt) {
+    const auto exemplaire = trouver_exemplaire(emprunt.numero_inventaire());
     if (exemplaire == exemplaires_.end()) {
-        throw ErreurBibliotheque("exemplaire inconnu : " +
-                                 std::to_string(emprunt.numeroExemplaire()));
+        throw ElementInconnu{"exemplaire inconnu : " +
+                             std::to_string(emprunt.numero_inventaire())};
     }
 
-    // Lance une exception si l'exemplaire n'est pas disponible : rien n'a change encore.
+    // Lance ExemplaireIndisponible si besoin : rien n'a encore change.
     exemplaire->emprunter();
     emprunts_.push_back(emprunt);
 }
 
-int Bibliotheque::rendre(int numeroExemplaire, Date dateRetour) {
+int Bibliotheque::rendre(int numero_inventaire, Jour jour_retour) {
     const auto emprunt = std::find_if(
         emprunts_.begin(), emprunts_.end(),
-        [&](const Emprunt& e) { return e.numeroExemplaire() == numeroExemplaire; });
+        [&](const Emprunt& e) { return e.numero_inventaire() == numero_inventaire; });
 
-  
+    if (emprunt == emprunts_.end()) {
+        throw ElementInconnu{"aucun emprunt en cours pour l'exemplaire " +
+                             std::to_string(numero_inventaire)};
+    }
+
+    // 1 jour de retard = 1 jour de suspension
+    const int jours_suspension =
+        static_cast<int>(emprunt->jours_de_retard(jour_retour).count());
+
+    trouver_exemplaire(numero_inventaire)->rendre();
+    emprunts_.erase(emprunt);
+    return jours_suspension;
+}
+
+std::vector<Emprunt> Bibliotheque::lister_retards(Jour jour) const {
+    std::vector<Emprunt> retards;
+    std::copy_if(emprunts_.begin(), emprunts_.end(), std::back_inserter(retards),
+                 [&](const Emprunt& e) { return e.en_retard(jour); });
+    return retards;
+}
+
+}  // namespace uin::bibliotheque
