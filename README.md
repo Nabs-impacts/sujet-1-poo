@@ -88,9 +88,9 @@ Chaque classe est documentée par un commentaire qui énonce son rôle et son in
 ## État du projet
 
 - [x] Domaine : `Isbn`, `Cote`, `Ouvrage`, `Exemplaire`, `RegleEmprunt`, `Emprunt`, pénalités, exceptions métier
-- [ ] Service `Bibliotheque` : emprunter, rendre, retards
+- [x] Service `Bibliotheque` : emprunter, rendre, retards
 - [ ] Recherche par titre, auteur, cote
-- [ ] Persistance CSV, export et import avec rapport d'erreurs
+- [x] Persistance CSV, export et import avec rapport d'erreurs
 - [ ] Application console : menu, options, rapports
 - [ ] Programme de vérification
 - [ ] Dossier de conception et rapport
