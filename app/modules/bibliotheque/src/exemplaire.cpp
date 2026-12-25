@@ -44,4 +44,4 @@ void Exemplaire::declarer_perdu() noexcept {
     etat_ = EtatExemplaire::Perdu;
 }
 
-}  // namespace uin::bibliotheque
+}  

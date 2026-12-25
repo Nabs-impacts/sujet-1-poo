@@ -11,15 +11,7 @@
 
 namespace uin::bibliotheque {
 
-/// Service principal : il garde le catalogue, les exemplaires et les emprunts en cours.
-///
-/// Invariants :
-///  - deux ouvrages n'ont jamais le meme ISBN ;
-///  - deux exemplaires n'ont jamais le meme numero d'inventaire ;
-///  - chaque exemplaire appartient a un ouvrage du catalogue ;
-///  - un exemplaire emprunte correspond a exactement un emprunt en cours.
-///
-/// Garantie : si une operation echoue (exception), la bibliotheque reste inchangee.
+
 class Bibliotheque {
 public:
     using Jour = Emprunt::Jour;

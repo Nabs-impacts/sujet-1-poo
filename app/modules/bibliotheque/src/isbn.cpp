@@ -45,4 +45,4 @@ std::ostream& operator<<(std::ostream& os, const Isbn& isbn) {
     return os << isbn.valeur();
 }
 
-}  // namespace uin::bibliotheque
+}  

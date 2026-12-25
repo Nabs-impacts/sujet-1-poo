@@ -91,4 +91,4 @@ std::vector<Emprunt> Bibliotheque::lister_retards(Jour jour) const {
     return retards;
 }
 
-}  // namespace uin::bibliotheque
+}  

@@ -24,4 +24,4 @@ Ouvrage::Ouvrage(Isbn isbn, std::string titre, std::vector<std::string> auteurs,
     }
 }
 
-}  // namespace uin::bibliotheque
+}  
