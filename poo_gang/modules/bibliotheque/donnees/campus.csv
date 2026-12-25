@@ -1,0 +1,6 @@
+type;identifiant;nom;prenom;grade;specialite
+etudiant;UIN-2026-001;Moussa;Aïssata;;
+etudiant;UIN-2026-002;Garba;Hama;;
+etudiant;UIN-2026-003;Oumarou;Fatima;;
+enseignant;ENS-2026-001;Ibrahim;Souley;MaitreAssistant;Informatique
+enseignant;ENS-2026-002;Sani;Mariama;Professeur;Mathématiques
