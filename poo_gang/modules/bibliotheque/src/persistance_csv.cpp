@@ -244,8 +244,8 @@ void exporter_ouvrages_tableur(const Bibliotheque& bibliotheque, const std::stri
     texte << BOM << "ISBN;Titre;Auteurs;Annee;Cote\n";
     for (const Ouvrage& o : bibliotheque.ouvrages()) {
         texte << o.isbn().valeur() << SEPARATEUR << champ_sur(o.titre()) << SEPARATEUR
-              << joindre(o.auteurs(), ", ") << SEPARATEUR << o.annee() << SEPARATEUR
-              << champ_sur(o.cote().valeur()) << '\n';
+              << champ_sur(joindre(o.auteurs(), ", ")) << SEPARATEUR << o.annee()
+              << SEPARATEUR << champ_sur(o.cote().valeur()) << '\n';
     }
     ecrire_fichier_sur(fichier, texte.str());
 }
