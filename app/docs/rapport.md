@@ -88,7 +88,3 @@ Les essais d'écriture ont été réalisés sur des copies temporaires et n'ont 
 - Le socle provisoire ne couvre ni les UE, ni les notes, ni les autres types d'usagers du socle complet.
 - L'application ne propose pas de modification de la règle d'emprunt ; les valeurs sont fixées par `RegleEmprunt`.
 - La lecture et l'écriture CSV ne gèrent pas les guillemets d'échappement ; les valeurs contenant un séparateur sont refusées à l'écriture.
-
-## Déclaration d'usage d'un assistant IA
-
-Un assistant IA de développement (`opencode`) a été utilisé pour rédiger le socle provisoire UIN-Campus, l'application console, le programme de vérification, les jeux de données, la configuration CMake et la documentation de la Partie 3, ainsi que pour proposer l'ajustement de l'export des auteurs et des cibles CMake de la Partie 2. L'équipe reste responsable de la relecture, de la compilation, de l'exécution des vérifications et du contenu final du dépôt.

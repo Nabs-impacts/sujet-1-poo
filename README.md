@@ -150,6 +150,3 @@ Les opérations d'écriture (sauvegarde, export, import) peuvent être essayées
 - [x] Programme de vérification
 - [x] Dossier de conception et rapport
 
-## Déclaration d'usage d'un assistant IA
-
-Un assistant IA de développement (`opencode`) a été utilisé pour rédiger le socle provisoire UIN-Campus, l'application console, le programme de vérification, les jeux de données, la configuration CMake et la documentation de la Partie 3, ainsi que pour proposer l'ajustement de l'export des auteurs et des cibles CMake de la Partie 2. L'équipe reste responsable de la relecture, de la compilation, de l'exécution des vérifications et du contenu final du dépôt.
