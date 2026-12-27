@@ -149,4 +149,3 @@ Les opérations d'écriture (sauvegarde, export, import) peuvent être essayées
 - [x] Application console : menu, options, rapports
 - [x] Programme de vérification
 - [x] Dossier de conception et rapport
-
