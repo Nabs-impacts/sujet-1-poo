@@ -150,7 +150,7 @@ classDiagram
 - un exemplaire emprunté apparaît dans exactement un emprunt en cours ;
 - un emprunt en cours référence un exemplaire existant et indisponible.
 
-Operations principales :
+Opérations principales :
 
 - `ajouter_ouvrage` refuse un ISBN déjà présent par `DonneeInvalide` ;
 - `ajouter_exemplaire` refuse un ISBN inconnu, un numéro déjà utilisé ou un exemplaire qui n'est pas disponible ;

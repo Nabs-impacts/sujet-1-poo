@@ -19,13 +19,13 @@ Projet intégrateur de POO en C++ moderne (C++23), Université Islamique du Nige
 
 ## Organisation du dépôt
 
-Le code du projet se trouve dans `poo_gang/`. Le dossier contient le socle provisoire UIN-Campus, le module Bibliothèque, ses données d'exemple, l'application, le programme de vérification et la documentation.
+Le code du projet se trouve dans `app/`. Le dossier contient le socle provisoire UIN-Campus, le module Bibliothèque, ses données d'exemple, l'application, le programme de vérification et la documentation.
 
 ```
 sujet-1-poo/
 ├── README.md                         ce fichier
 ├── .gitignore
-└── poo_gang/
+└── app/
     ├── CMakeLists.txt                configuration racine
     ├── CMakePresets.json             presets debug et release
     ├── include/uincampus/            en-têtes du socle provisoire
@@ -46,7 +46,7 @@ sujet-1-poo/
 
 ## Construction et tests
 
-Les commandes suivantes sont à exécuter depuis `poo_gang/` :
+Les commandes suivantes sont à exécuter depuis `app/` :
 
 ```
 cmake --preset debug
@@ -65,7 +65,7 @@ Il exécute six cas dans un dossier temporaire (quota dépassé, retour d'un exe
 
 ## Utilisation
 
-Depuis `poo_gang/` :
+Depuis `app/` :
 
 ```
 ./build/debug/modules/bibliotheque/uin-bibliotheque \
@@ -118,13 +118,13 @@ Codes de retour : `0` succès, `1` erreur, `2` saisie interrompue (Ctrl+D).
 
 ## Socle provisoire UIN-Campus
 
-Le socle complet n'étant pas fourni dans ce dépôt, une version minimale a été reconstituée pour la Partie 3 dans `poo_gang/include/uincampus/` et `poo_gang/src/`. Elle fournit `Matricule`, `Personne`, `Etudiant`, `Enseignant`, `Campus`, les erreurs `uin::ErreurUIN` et la version. Elle ne couvre pas les UE, les notes, les semestres ni les promotions. Le détail est dans `docs/socle_provisoire.md`.
+Le socle complet n'étant pas fourni dans ce dépôt, une version minimale a été reconstituée pour la Partie 3 dans `app/include/uincampus/` et `app/src/`. Elle fournit `Matricule`, `Personne`, `Etudiant`, `Enseignant`, `Campus`, les erreurs `uin::ErreurUIN` et la version. Elle ne couvre pas les UE, les notes, les semestres ni les promotions. Le détail est dans `docs/socle_provisoire.md`.
 
 Le socle est compilé dans `uincampus_core` (alias `uin::core`). Le module Bibliothèque en dépend et ne modifie pas les sources du socle.
 
 ## Jeux de données
 
-Les fichiers d'exemple sont dans `poo_gang/modules/bibliotheque/donnees/` :
+Les fichiers d'exemple sont dans `app/modules/bibliotheque/donnees/` :
 
 - `campus.csv` : usagers du campus (3 étudiants et 2 enseignants), en-tête `type;identifiant;nom;prenom;grade;specialite` ;
 - `ouvrages.csv` : catalogue, en-tête `isbn;titre;auteurs;annee;cote` avec les auteurs séparés par `|` ;
@@ -149,3 +149,27 @@ Les opérations d'écriture (sauvegarde, export, import) peuvent être essayées
 - [x] Application console : menu, options, rapports
 - [x] Programme de vérification
 - [x] Dossier de conception et rapport
+
+## Démarrage rapide
+
+Depuis la racine du dépôt :
+
+```bash
+cd app
+cmake --preset debug
+cmake --build --preset debug
+```
+
+Lancer l'application :
+
+```bash
+./build/debug/modules/bibliotheque/uin-bibliotheque \
+    --campus modules/bibliotheque/donnees/campus.csv \
+    --donnees modules/bibliotheque/donnees
+```
+
+Lancer la vérification :
+
+```bash
+./build/debug/modules/bibliotheque/uincampus_bibliotheque_verification
+```

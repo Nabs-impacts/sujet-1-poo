@@ -2,9 +2,9 @@
 
 ## Objet
 
-La Partie 3 du module Bibliothèque doit s'appuyer sur le socle UIN-Campus. En l'absence du dépôt complet du socle, une version minimale a été reconstituée dans `poo_gang/include/uincampus/` et `poo_gang/src/`. Elle fournit uniquement les types nécessaires au module Bibliothèque : identité des usagers, matricule, erreurs et version.
+La Partie 3 du module Bibliothèque doit s'appuyer sur le socle UIN-Campus. En l'absence du dépôt complet du socle, une version minimale a été reconstituée dans `app/include/uincampus/` et `app/src/`. Elle fournit uniquement les types nécessaires au module Bibliothèque : identité des usagers, matricule, erreurs et version.
 
-Cette reconstitution ne couvre pas les UE, les notes, les semestres ni les promotions. Elle est compilée dans la bibliothèque statique `uincampus_core` (alias `uin::core`) et exposée par le dossier d'en-têtes `poo_gang/include/`.
+Cette reconstitution ne couvre pas les UE, les notes, les semestres ni les promotions. Elle est compilée dans la bibliothèque statique `uincampus_core` (alias `uin::core`) et exposée par le dossier d'en-têtes `app/include/`.
 
 ## Composants fournis
 
@@ -38,12 +38,12 @@ Règles de lecture :
 - nom et prénom doivent être non vides ;
 - une erreur indique le fichier et le numéro de ligne sous forme de `FormatInvalide` ; un fichier absent ou illisible produit `ErreurFichier`.
 
-Le jeu de données `poo_gang/modules/bibliotheque/donnees/campus.csv` contient trois étudiants et deux enseignants respectant ce format.
+Le jeu de données `app/modules/bibliotheque/donnees/campus.csv` contient trois étudiants et deux enseignants respectant ce format.
 
 ## Choix et limites
 
 - Le socle est réduit à ce que le module utilise réellement : pas de hiérarchie `Administratif`, pas de cours, pas de notes.
 - Les liens entre le module Bibliothèque et les usagers du campus passent par l'identifiant sous forme de texte, conformément à la règle d'or du cahier des charges.
 - Le chargeur ne vérifie pas le format des identifiants des enseignants et n'interdit pas explicitement un identifiant vide ; la duplication est en revanche refusée.
-- Les en-têtes publics du socle sont dans `poo_gang/include/uincampus/`, tandis que les en-têtes du module restent dans `poo_gang/modules/bibliotheque/include/uincampus/bibliotheque/`.
+- Les en-têtes publics du socle sont dans `app/include/uincampus/`, tandis que les en-têtes du module restent dans `app/modules/bibliotheque/include/uincampus/bibliotheque/`.
 - Le module ne modifie pas les sources du socle. Les ajustements réalisés dans les parties 1 et 2 sont limités aux sources du module et à leur configuration CMake.

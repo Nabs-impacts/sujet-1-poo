@@ -13,7 +13,7 @@ Le module Bibliothèque gère le catalogue d'ouvrages, les exemplaires, les empr
 - Persistance CSV des ouvrages, exemplaires et emprunts, avec sauvegarde sûre, export UTF-8 pour tableur et import tout-ou-rien avec rapport d'erreurs.
 - Application console `uin-bibliotheque` avec options, menu de quatorze actions, validation des saisies et vérification des usagers contre le campus.
 - Programme de vérification couvrant les tests incontournables et la recherche.
-- Jeux de données d'exemple dans `poo_gang/modules/bibliotheque/donnees/`.
+- Jeux de données d'exemple dans `app/modules/bibliotheque/donnees/`.
 - Documentation : `README.md`, `docs/conception.md`, `docs/socle_provisoire.md`, `docs/rapport.md` et `JOURNAL.md`.
 
 ## Couverture des exigences
@@ -28,15 +28,15 @@ Le module Bibliothèque gère le catalogue d'ouvrages, les exemplaires, les empr
 
 ## Modifications hors Partie 3
 
-- `poo_gang/modules/bibliotheque/CMakeLists.txt` : ajout des trois sources de la Partie 2 à la bibliothèque et création des cibles `uin-bibliotheque` et `uincampus_bibliotheque_verification`.
-- `poo_gang/modules/bibliotheque/src/persistance_csv.cpp` : les auteurs exportés passent par `champ_sur` afin que les séparateurs interdits soient contrôlés.
+- `app/modules/bibliotheque/CMakeLists.txt` : ajout des trois sources de la Partie 2 à la bibliothèque et création des cibles `uin-bibliotheque` et `uincampus_bibliotheque_verification`.
+- `app/modules/bibliotheque/src/persistance_csv.cpp` : les auteurs exportés passent par `champ_sur` afin que les séparateurs interdits soient contrôlés.
 - Les autres sources des parties 1 et 2 n'ont pas été modifiées.
 
 ## Vérifications exécutées
 
 ### Construction
 
-Depuis `poo_gang/` :
+Depuis `app/` :
 
 ```
 cmake --preset debug
@@ -47,7 +47,7 @@ La configuration et la construction des dix-huit étapes ont réussi sans averti
 
 ### Programme de vérification
 
-Commande exécutée depuis `poo_gang/build/debug/` :
+Commande exécutée depuis `app/build/debug/` :
 
 ```
 ./modules/bibliotheque/uincampus_bibliotheque_verification
@@ -88,3 +88,9 @@ Les essais d'écriture ont été réalisés sur des copies temporaires et n'ont 
 - Le socle provisoire ne couvre ni les UE, ni les notes, ni les autres types d'usagers du socle complet.
 - L'application ne propose pas de modification de la règle d'emprunt ; les valeurs sont fixées par `RegleEmprunt`.
 - La lecture et l'écriture CSV ne gèrent pas les guillemets d'échappement ; les valeurs contenant un séparateur sont refusées à l'écriture.
+
+## Usage d'outils d'assistance
+
+| Outil | Usage | Parties concernées |
+|---|---|---|
+| Claude (Anthropic), assistant conversationnel | Relecture du dépôt, correction d'un commentaire et des chemins de la documentation | `README.md`, `docs/`, `erreurs.hpp` du module |

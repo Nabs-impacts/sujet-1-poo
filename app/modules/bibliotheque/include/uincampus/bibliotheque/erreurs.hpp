@@ -1,6 +1,6 @@
 #pragma once
 
-#include <uincampus/erreurs.hpp>  // uin::ErreurUIN -- AJUSTER selon le socle
+#include <uincampus/erreurs.hpp>  // uin::ErreurUIN
 
 namespace uin::bibliotheque {
 
@@ -10,7 +10,7 @@ public:
     using uin::ErreurUIN::ErreurUIN;
 };
 
-/// DonnÃée invalide (ISBN, cote, titre, valeur hors limites...).
+/// Donnée invalide (ISBN, cote, titre, valeur hors limites...).
 class DonneeInvalide : public ErreurBibliotheque {
 public:
     using ErreurBibliotheque::ErreurBibliotheque;
