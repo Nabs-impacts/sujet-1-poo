@@ -10,6 +10,7 @@ struct EtatCivil {
     std::string prenom;
 };
 
+// Classe de base des membres du campus : nom et prénom obligatoires.
 class Personne {
 public:
     [[nodiscard]] const std::string& nom() const { return etatCivil_.nom; }

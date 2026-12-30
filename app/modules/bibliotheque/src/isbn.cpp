@@ -10,6 +10,7 @@
 namespace uin::bibliotheque {
 namespace {
 
+// Retire les tirets et les espaces pour ne garder que les chiffres.
 std::string normaliser(std::string_view texte) {
     std::string resultat;
     std::ranges::copy_if(texte, std::back_inserter(resultat),
@@ -25,6 +26,7 @@ bool est_isbn13_valide(const std::string& s) {
     if (!std::ranges::all_of(s, [](char c) { return c >= '0' && c <= '9'; })) {
         return false;
     }
+    // Clé ISBN-13 : somme des chiffres pondérés 1,3,1,3... divisible par 10.
     int somme = 0;
     for (std::size_t i = 0; i < longueur; ++i) {
         const int chiffre = s[i] - '0';

@@ -14,13 +14,14 @@ Ouvrage::Ouvrage(Isbn isbn, std::string titre, std::vector<std::string> auteurs,
       annee_{annee},
       cote_{std::move(cote)} {
     if (titre_.empty()) {
-        throw DonneeInvalide{"Le titre ne peut pas Ãªtre vide"};
+        throw DonneeInvalide{"Le titre ne peut pas être vide"};
     }
     if (auteurs_.empty()) {
         throw DonneeInvalide{"Un ouvrage a au moins un auteur"};
     }
+    // Bornes larges : après l'imprimerie et pas dans un futur lointain.
     if (annee_ < 1450 || annee_ > 2100) {
-        throw DonneeInvalide{"AnnÃ©e invalide : " + std::to_string(annee_)};
+        throw DonneeInvalide{"Année invalide : " + std::to_string(annee_)};
     }
 }
 

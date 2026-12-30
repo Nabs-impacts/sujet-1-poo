@@ -16,6 +16,7 @@ std::string Personne::nomComplet() const {
 }
 
 void Personne::verifierNonVide(std::string_view valeur, std::string_view description) {
+    // Un champ rempli d'espaces compte comme vide.
     if (valeur.find_first_not_of(" \t") == std::string_view::npos) {
         throw std::invalid_argument(std::format("{} est obligatoire", description));
     }

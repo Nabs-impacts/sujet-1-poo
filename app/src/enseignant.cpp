@@ -32,6 +32,7 @@ Enseignant::Enseignant(EtatCivil etatCivil, Grade grade, std::string specialite)
 
 std::string Enseignant::nomComplet() const {
     const std::string_view t = titre(grade_);
+    // Les assistants n'ont pas de titre à afficher.
     if (t.empty()) {
         return Personne::nomComplet();
     }

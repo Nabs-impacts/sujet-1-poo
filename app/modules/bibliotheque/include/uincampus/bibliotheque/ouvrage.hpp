@@ -13,7 +13,7 @@ namespace uin::bibliotheque {
 /// L'ISBN identifie l'ouvrage.
 class Ouvrage {
 public:
-    /// @throws DonneeInvalide si un invariant n'est pas respectÃ©.
+    /// @throws DonneeInvalide si un invariant n'est pas respecté.
     Ouvrage(Isbn isbn, std::string titre, std::vector<std::string> auteurs,
             int annee, Cote cote);
 

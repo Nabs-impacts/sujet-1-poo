@@ -17,8 +17,6 @@ constexpr char SEPARATEUR = ';';
 constexpr char SEPARATEUR_AUTEURS = '|';
 const std::string BOM = "\xEF\xBB\xBF";  // marque que Excel lit pour reconnaitre l'UTF-8
 
-// ---------- Outils de texte ----------
-
 std::vector<std::string> decouper(const std::string& ligne, char separateur) {
     std::vector<std::string> champs;
     std::stringstream flux(ligne);
@@ -66,8 +64,7 @@ int vers_entier(const std::string& texte) {
     }
 }
 
-// ---------- Dates au format AAAA-MM-JJ ----------
-
+// Lit une date AAAA-MM-JJ et vérifie qu'elle existe vraiment dans le calendrier.
 Jour vers_jour(const std::string& texte) {
     if (texte.size() != 10 || texte[4] != '-' || texte[7] != '-') {
         throw DonneeInvalide{"date invalide (attendu AAAA-MM-JJ) : '" + texte + "'"};
@@ -90,8 +87,6 @@ std::string jour_en_texte(Jour jour) {
     return std::format("{:04}-{:02}-{:02}", static_cast<int>(date.year()),
                        static_cast<unsigned>(date.month()), static_cast<unsigned>(date.day()));
 }
-
-// ---------- Lecture de fichiers ----------
 
 std::vector<std::string> lire_lignes(const std::string& chemin) {
     std::ifstream fichier(chemin);
@@ -136,8 +131,6 @@ void traiter_lignes(const std::string& chemin, std::size_t nb_champs,
     }
 }
 
-// ---------- Ecriture sure ----------
-
 // Ecrit dans "chemin.tmp" puis renomme : l'ancien fichier reste intact en cas d'echec.
 void ecrire_fichier_sur(const std::string& chemin, const std::string& contenu) {
     const std::string temporaire = chemin + ".tmp";
@@ -166,8 +159,6 @@ std::string chemin_dans(const std::string& dossier, const std::string& nom_fichi
     return (std::filesystem::path(dossier) / nom_fichier).string();
 }
 
-// ---------- Conversion ligne CSV -> ouvrage ----------
-
 Ouvrage ouvrage_depuis_champs(const std::vector<std::string>& champs) {
     return Ouvrage{Isbn{champs[0]}, champs[1], decouper(champs[2], SEPARATEUR_AUTEURS),
                    vers_entier(champs[3]), Cote{champs[4]}};
@@ -175,11 +166,9 @@ Ouvrage ouvrage_depuis_champs(const std::vector<std::string>& champs) {
 
 }  // namespace
 
-// ================= Sauvegarde =================
-
 void sauvegarder_csv(const Bibliotheque& bibliotheque, const std::string& dossier) {
-    // 1) On construit tout le texte d'abord : si une valeur est interdite,
-    //    on s'arrete avant d'avoir touche a un seul fichier.
+    // On construit tout le texte d'abord : si une valeur est interdite,
+    // on s'arrête avant d'avoir touché à un seul fichier.
     std::ostringstream ouvrages;
     ouvrages << "isbn;titre;auteurs;annee;cote\n";
     for (const Ouvrage& o : bibliotheque.ouvrages()) {
@@ -205,18 +194,16 @@ void sauvegarder_csv(const Bibliotheque& bibliotheque, const std::string& dossie
                  << jour_en_texte(e.date_emprunt()) << SEPARATEUR << duree << '\n';
     }
 
-    // 2) On ecrit ensuite.
     std::filesystem::create_directories(dossier);
     ecrire_fichier_sur(chemin_dans(dossier, "ouvrages.csv"), ouvrages.str());
     ecrire_fichier_sur(chemin_dans(dossier, "exemplaires.csv"), exemplaires.str());
     ecrire_fichier_sur(chemin_dans(dossier, "emprunts.csv"), emprunts.str());
 }
 
-// ================= Chargement =================
-
 Bibliotheque charger_csv(const std::string& dossier) {
     Bibliotheque bibliotheque;
 
+    // L'ordre compte : les exemplaires référencent des ISBN, les emprunts des exemplaires.
     traiter_lignes(chemin_dans(dossier, "ouvrages.csv"), 5,
                    [&](const std::vector<std::string>& c) {
                        bibliotheque.ajouter_ouvrage(ouvrage_depuis_champs(c));
@@ -237,8 +224,6 @@ Bibliotheque charger_csv(const std::string& dossier) {
     return bibliotheque;
 }
 
-// ================= Export tableur =================
-
 void exporter_ouvrages_tableur(const Bibliotheque& bibliotheque, const std::string& fichier) {
     std::ostringstream texte;
     texte << BOM << "ISBN;Titre;Auteurs;Annee;Cote\n";
@@ -249,8 +234,6 @@ void exporter_ouvrages_tableur(const Bibliotheque& bibliotheque, const std::stri
     }
     ecrire_fichier_sur(fichier, texte.str());
 }
-
-// ================= Import =================
 
 RapportImport importer_ouvrages(Bibliotheque& bibliotheque, const std::string& fichier) {
     const std::vector<std::string> lignes = lire_lignes(fichier);

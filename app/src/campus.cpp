@@ -13,7 +13,7 @@ namespace uin {
 
 namespace {
 
-const std::string BOM = "\xEF\xBB\xBF";
+const std::string BOM = "\xEF\xBB\xBF";  // préfixe UTF-8 ajouté par certains tableurs
 
 std::vector<std::string> decouper(const std::string& ligne) {
     std::vector<std::string> champs;
@@ -22,6 +22,7 @@ std::vector<std::string> decouper(const std::string& ligne) {
     while (std::getline(flux, champ, ';')) {
         champs.push_back(champ);
     }
+    // getline ignore le dernier champ vide après un ';' final.
     if (!ligne.empty() && ligne.back() == ';') {
         champs.push_back("");
     }
@@ -54,6 +55,7 @@ bool est_usager_connu(const Campus& campus, const std::string& identifiant) {
 }
 
 bool est_enseignant(const Campus& campus, const std::string& identifiant) {
+    // On retrouve d'abord l'usager, puis on vérifie son rôle.
     const auto it = std::find_if(campus.usagers.begin(), campus.usagers.end(),
                                  [&](const UsagerCampus& usager) {
                                      return usager.identifiant == identifiant;
@@ -83,7 +85,7 @@ Campus charger_campus_csv(const std::string& chemin) {
         throw FormatInvalide{chemin + " : fichier vide"};
     }
     if (!ligne.empty() && ligne.back() == '\r') {
-        ligne.pop_back();
+        ligne.pop_back();  // fichier écrit sous Windows
     }
     if (ligne.starts_with(BOM)) {
         ligne.erase(0, BOM.size());
@@ -134,6 +136,7 @@ Campus charger_campus_csv(const std::string& chemin) {
                 throw std::invalid_argument("type d'usager inconnu : " + type);
             }
         } catch (const std::exception& e) {
+            // On ajoute le fichier et la ligne pour rendre l'erreur exploitable.
             throw FormatInvalide{chemin + ", ligne " + std::to_string(numero) + " : " +
                                  e.what()};
         }

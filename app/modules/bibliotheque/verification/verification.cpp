@@ -41,6 +41,7 @@ std::filesystem::path racine_temporaire() {
            "uincampus_bibliotheque_verification";
 }
 
+// Quota étudiant = 3 : le 4e emprunt doit échouer avec QuotaDepasse.
 bool verifier_quota() {
     try {
         Bibliotheque bibliotheque;
@@ -88,6 +89,7 @@ bool verifier_retour_non_emprunte() {
     }
 }
 
+// Rendu le jour de l'échéance : 0 jour de retard, le lendemain : 1.
 bool verifier_echeance() {
     try {
         Bibliotheque bibliotheque;
@@ -111,6 +113,7 @@ bool verifier_echeance() {
     }
 }
 
+// Vérifie que les trois fichiers CSV suffisent à reconstruire l'état complet.
 bool verifier_aller_retour() {
     try {
         const std::filesystem::path dossier = racine_temporaire() / "aller_retour";
@@ -167,6 +170,7 @@ bool verifier_aller_retour() {
     }
 }
 
+// Une clé ISBN fausse doit bloquer le chargement avec le nom du fichier fautif.
 bool verifier_fichier_invalide() {
     try {
         const std::filesystem::path dossier = racine_temporaire() / "fichier_invalide";
@@ -215,6 +219,7 @@ bool verifier_fichier_invalide() {
     }
 }
 
+// Recherche partielle, sans tenir compte de la casse.
 bool verifier_recherche() {
     try {
         Bibliotheque bibliotheque;

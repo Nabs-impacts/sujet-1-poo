@@ -10,9 +10,9 @@ namespace uin::bibliotheque {
 std::string_view nom(EtatExemplaire etat) noexcept {
     switch (etat) {
         case EtatExemplaire::Disponible:   return "disponible";
-        case EtatExemplaire::Emprunte:     return "empruntÃ©";
+        case EtatExemplaire::Emprunte:     return "emprunté";
         case EtatExemplaire::Perdu:        return "perdu";
-        case EtatExemplaire::EnReparation: return "en rÃ©paration";
+        case EtatExemplaire::EnReparation: return "en réparation";
     }
     return "inconnu";
 }
@@ -20,7 +20,7 @@ std::string_view nom(EtatExemplaire etat) noexcept {
 Exemplaire::Exemplaire(int numero_inventaire, Isbn isbn)
     : numero_{numero_inventaire}, isbn_{std::move(isbn)} {
     if (numero_ <= 0) {
-        throw DonneeInvalide{"Le numÃ©ro d'inventaire doit Ãªtre positif"};
+        throw DonneeInvalide{"Le numéro d'inventaire doit être positif"};
     }
 }
 
@@ -35,12 +35,13 @@ void Exemplaire::emprunter() {
 void Exemplaire::rendre() {
     if (etat_ != EtatExemplaire::Emprunte) {
         throw ExemplaireIndisponible{"Exemplaire " + std::to_string(numero_) +
-                                     " non empruntÃ© (" + std::string{nom(etat_)} + ")"};
+                                     " non emprunté (" + std::string{nom(etat_)} + ")"};
     }
     etat_ = EtatExemplaire::Disponible;
 }
 
 void Exemplaire::declarer_perdu() noexcept {
+    // Transition définitive : un exemplaire perdu ne revient pas en rayon.
     etat_ = EtatExemplaire::Perdu;
 }
 

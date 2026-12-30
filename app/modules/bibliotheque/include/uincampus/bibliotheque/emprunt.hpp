@@ -32,7 +32,7 @@ public:
     [[nodiscard]] Jour date_emprunt() const noexcept { return date_emprunt_; }
     [[nodiscard]] Jour echeance() const noexcept { return echeance_; }
 
-    /// En retard strictement après l'échéance (rendu le jour d'échéance : à temps).
+    /// En retard strictement après l'échéance (rendu le jour d'échéance : à temps).
     [[nodiscard]] bool en_retard(Jour jour) const noexcept { return jour > echeance_; }
 
     [[nodiscard]] std::chrono::days jours_de_retard(Jour jour) const noexcept {

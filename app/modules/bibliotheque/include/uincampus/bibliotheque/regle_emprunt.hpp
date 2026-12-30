@@ -17,13 +17,14 @@ public:
     RegleEmprunt(std::size_t max_ouvrages, std::chrono::days duree)
         : max_ouvrages_{max_ouvrages}, duree_{duree} {
         if (max_ouvrages_ == 0 || duree_ < std::chrono::days{1}) {
-            throw DonneeInvalide{"RÃ¨gle d'emprunt invalide"};
+            throw DonneeInvalide{"Règle d'emprunt invalide"};
         }
     }
 
     [[nodiscard]] std::size_t max_ouvrages() const noexcept { return max_ouvrages_; }
     [[nodiscard]] std::chrono::days duree() const noexcept { return duree_; }
 
+    // Étudiant : 3 ouvrages pour 14 jours, enseignant : 8 ouvrages pour 30 jours.
     [[nodiscard]] static RegleEmprunt etudiant() { return {3, std::chrono::days{14}}; }
     [[nodiscard]] static RegleEmprunt enseignant() { return {8, std::chrono::days{30}}; }
     [[nodiscard]] static RegleEmprunt pour(TypeUsager type) {

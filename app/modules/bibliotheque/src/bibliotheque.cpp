@@ -10,6 +10,7 @@ bool Bibliotheque::contient_ouvrage(const Isbn& isbn) const {
                        [&](const Ouvrage& o) { return o.isbn() == isbn; });
 }
 
+// Retourne end() si aucun exemplaire ne porte ce numéro.
 std::vector<Exemplaire>::iterator Bibliotheque::trouver_exemplaire(int numero_inventaire) {
     return std::find_if(exemplaires_.begin(), exemplaires_.end(),
                         [&](const Exemplaire& e) { return e.numero() == numero_inventaire; });
@@ -62,7 +63,13 @@ void Bibliotheque::ajouter_emprunt(const Emprunt& emprunt) {
 
     // Lance ExemplaireIndisponible si besoin : rien n'a encore change.
     exemplaire->emprunter();
-    emprunts_.push_back(emprunt);
+    try {
+        emprunts_.push_back(emprunt);
+    } catch (...) {
+        // Annule l'état si l'ajout échoue, par exemple par manque de mémoire.
+        exemplaire->rendre();
+        throw;
+    }
 }
 
 int Bibliotheque::rendre(int numero_inventaire, Jour jour_retour) {
@@ -75,7 +82,7 @@ int Bibliotheque::rendre(int numero_inventaire, Jour jour_retour) {
                              std::to_string(numero_inventaire)};
     }
 
-    // 1 jour de retard = 1 jour de suspension
+    // Règle simple : 1 jour de retard = 1 jour de suspension.
     const int jours_suspension =
         static_cast<int>(emprunt->jours_de_retard(jour_retour).count());
 
@@ -85,6 +92,7 @@ int Bibliotheque::rendre(int numero_inventaire, Jour jour_retour) {
 }
 
 std::vector<Emprunt> Bibliotheque::lister_retards(Jour jour) const {
+    // On copie les emprunts en retard sans toucher à la liste d'origine.
     std::vector<Emprunt> retards;
     std::copy_if(emprunts_.begin(), emprunts_.end(), std::back_inserter(retards),
                  [&](const Emprunt& e) { return e.en_retard(jour); });

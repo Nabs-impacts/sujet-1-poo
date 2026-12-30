@@ -24,14 +24,14 @@ public:
     [[nodiscard]] bool disponible() const noexcept { return etat_ == EtatExemplaire::Disponible; }
 
     /// Disponible -> Emprunte. Garantie forte.
-    /// @throws Exemplaire Indisponible si l'exemplaire n'est pas disponible.
+    /// @throws ExemplaireIndisponible si l'exemplaire n'est pas disponible.
     void emprunter();
 
     /// Emprunte -> Disponible. Garantie forte.
     /// @throws ExemplaireIndisponible si l'exemplaire n'est pas emprunté.
     void rendre();
 
-    /// Tout état sauf Perdu -> Perdu.
+    // Tout état sauf Perdu -> Perdu.
     void declarer_perdu() noexcept;
 
 private:

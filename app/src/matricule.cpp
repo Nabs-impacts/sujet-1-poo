@@ -28,6 +28,7 @@ bool Matricule::estValide(std::string_view texte) {
     if (texte.size() != prefixe.size() + 9 || !texte.starts_with(prefixe)) {
         return false;
     }
+    // Après le préfixe : "-AAAA-NNN", donc tirets en position 0 et 5.
     const std::string_view suite = texte.substr(prefixe.size());
     if (suite[0] != '-' || suite[5] != '-') {
         return false;
@@ -37,6 +38,7 @@ bool Matricule::estValide(std::string_view texte) {
             return false;
         }
     }
+    // Le numéro 000 n'est pas attribué.
     return versEntier(suite.substr(6, 3)) >= 1;
 }
 
@@ -68,6 +70,7 @@ Matricule::Generateur::Generateur(int annee, int dernierNumero)
 }
 
 Matricule Matricule::Generateur::suivant() {
+    // On refuse avant d'incrémenter pour ne pas dépasser 999.
     if (dernierNumero_ >= numeroMax) {
         throw CapaciteAtteinte{
             std::format("Plus aucun numéro de matricule disponible pour {}", annee_)};

@@ -12,6 +12,7 @@
 namespace uin::bibliotheque {
 
 
+/// Catalogue en mémoire : ouvrages, exemplaires et emprunts en cours.
 class Bibliotheque {
 public:
     using Jour = Emprunt::Jour;

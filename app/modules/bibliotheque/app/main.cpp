@@ -48,6 +48,7 @@ std::string lire_ligne(std::string_view invite) {
     std::cout << invite;
     std::string ligne;
     if (!std::getline(std::cin, ligne)) {
+        // Signale la fin de l'entrée pour que le programme puisse quitter proprement.
         throw uin::SaisieInterrompue{};
     }
     return ligne;
@@ -67,6 +68,7 @@ std::optional<int> vers_entier(std::string_view texte) {
     std::istringstream flux{std::string{texte}};
     int valeur{};
     char reste{};
+    // Refuse aussi un nombre suivi de caractères en trop ("12a").
     if (!(flux >> valeur) || (flux >> reste)) {
         return std::nullopt;
     }
@@ -111,6 +113,7 @@ std::optional<Jour> vers_jour(std::string_view texte) {
     const std::chrono::year_month_day date{
         std::chrono::year{*annee}, std::chrono::month{static_cast<unsigned>(*mois)},
         std::chrono::day{static_cast<unsigned>(*jour)}};
+    // Rejette les dates qui n'existent pas, comme le 31 février.
     if (!date.ok()) {
         return std::nullopt;
     }
@@ -148,6 +151,7 @@ Isbn lire_isbn(std::string_view invite) {
 std::vector<std::string> lire_auteurs(std::string_view invite) {
     while (true) {
         const std::string texte = lire_texte_non_vide(invite);
+        // Les auteurs sont séparés par '|' ; on découpe à la main.
         std::vector<std::string> auteurs;
         std::size_t debut = 0;
         while (true) {
@@ -198,6 +202,7 @@ std::string lire_usager_connu(const uin::Campus& campus) {
     }
 }
 
+// Contrôle croisé : après chargement, chaque emprunt doit désigner un usager du campus.
 void verifier_emprunts_connus(const Bibliotheque& bibliotheque, const uin::Campus& campus,
                               const std::string& dossier) {
     for (const Emprunt& emprunt : bibliotheque.emprunts()) {
@@ -233,6 +238,7 @@ void action_ajouter_exemplaire(Bibliotheque& bibliotheque, bool verbeux) {
 void action_emprunter(Bibliotheque& bibliotheque, const uin::Campus& campus,
                       bool verbeux) {
     const std::string identifiant = lire_usager_connu(campus);
+    // Le type d'usager vient du campus : on ne le demande pas à la saisie.
     const bool enseignant = uin::est_enseignant(campus, identifiant);
     const TypeUsager type = enseignant ? TypeUsager::Enseignant : TypeUsager::Etudiant;
     const int numero = lire_entier("Numero de l'exemplaire : ", 1, 1000000000);
@@ -443,6 +449,7 @@ void menu(Bibliotheque& bibliotheque, const uin::Campus& campus,
         } catch (const uin::SaisieInterrompue&) {
             throw;
         } catch (const std::exception& e) {
+            // Une erreur métier n'arrête pas le menu : on affiche et on continue.
             std::cout << " Erreur : " << e.what() << '\n';
         }
     }
@@ -469,6 +476,7 @@ int analyser_options(int argc, char* argv[], std::string& campus, std::string& d
         } else if (argument == "--verbeux") {
             verbeux = true;
         } else if (argument == "--campus" || argument == "--donnees") {
+            // Ces options attendent leur valeur dans l'argument suivant.
             if (i + 1 >= argc) {
                 std::cerr << "Erreur : argument manquant pour " << argument << '\n';
                 return 1;
